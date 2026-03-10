@@ -1,0 +1,28 @@
+<div class="container animate-fade-in">
+  <div class="header-section">
+    <h1>Popular Destinations</h1>
+    <p>Find your next perfect getaway from our curated list of world-class locations.</p>
+  </div>
+
+  <div class="grid" *ngIf="destinations$ | async as destinations">
+    <mat-card class="destination-card" *ngFor="let dest of destinations">
+      <div class="img-wrapper">
+        <img mat-card-image [src]="dest.image" [alt]="dest.name">
+        <div class="rating-badge">
+          <mat-icon inline>star</mat-icon>
+          <span>{{dest.rating}}</span>
+        </div>
+      </div>
+      <mat-card-header>
+        <mat-card-title>{{dest.name}}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="desc">{{dest.description}}</p>
+        <div class="price">From <span>${{dest.price}}</span></div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-flat-button color="primary" class="full-width" [routerLink]="['/packages', dest.id]">View Packages</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

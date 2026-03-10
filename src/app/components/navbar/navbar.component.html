@@ -1,0 +1,16 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="brand">
+      <mat-icon>flight_takeoff</mat-icon>
+      <span>TravelExplore</span>
+    </a>
+    
+    <span class="spacer"></span>
+    
+    <div class="nav-links">
+      <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a mat-button routerLink="/destinations" routerLinkActive="active">Destinations</a>
+      <a mat-button routerLink="/dashboard" routerLinkActive="active">My Bookings</a>
+    </div>
+  </div>
+</mat-toolbar>

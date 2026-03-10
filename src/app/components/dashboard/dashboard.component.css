@@ -1,0 +1,153 @@
+.header-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header-section h1 {
+  font-size: 2.2rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.header-section p {
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+.dashboard-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+  overflow: hidden;
+}
+
+mat-card-content {
+  padding: 0 !important;
+}
+
+.empty-state {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #f1f5f9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: #94a3b8;
+}
+
+.empty-icon mat-icon {
+  font-size: 40px;
+  height: 40px;
+  width: 40px;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.mt-4 {
+  margin-top: 16px;
+  border-radius: 30px;
+  padding: 6px 24px;
+}
+
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+td.mat-cell {
+  padding: 16px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.booking-row {
+  transition: background-color 0.2s ease;
+}
+
+.booking-row:hover {
+  background-color: #f8fafc;
+}
+
+.id-cell {
+  font-family: monospace;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.name-cell {
+  font-weight: 500;
+}
+
+.date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f1f5f9;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.date-chip mat-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+}
+
+.travelers-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #dbfafe;
+  color: #0891b2;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.price-cell {
+  font-weight: 700;
+  color: #10b981;
+  font-size: 1.1rem;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

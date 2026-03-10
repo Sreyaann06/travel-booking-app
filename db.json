@@ -1,0 +1,86 @@
+{
+  "destinations": [
+    {
+      "id": "1",
+      "name": "Paris, France",
+      "description": "The City of Light awaits with its iconic Eiffel Tower, Louvre Museum, and charming cafes.",
+      "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=1000",
+      "rating": 4.8,
+      "price": 1200
+    },
+    {
+      "id": "2",
+      "name": "Kyoto, Japan",
+      "description": "Experience traditional temples, serene gardens, and geisha districts in Japan's cultural heart.",
+      "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=1000",
+      "rating": 4.9,
+      "price": 1500
+    },
+    {
+      "id": "3",
+      "name": "Santorini, Greece",
+      "description": "Famous for its stunning sunsets, white-washed buildings, and blue-domed churches.",
+      "image": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&q=80&w=1000",
+      "rating": 4.7,
+      "price": 1350
+    }
+  ],
+  "packages": [
+    {
+      "id": "1",
+      "destinationId": "1",
+      "title": "Romantic Paris Getaway",
+      "duration": "5 Days, 4 Nights",
+      "price": 1200,
+      "itinerary": [
+        "Day 1: Arrival & Seine River Cruise",
+        "Day 2: Eiffel Tower & Louvre Tour",
+        "Day 3: Versailles Day trip",
+        "Day 4: Montmartre & Free Time",
+        "Day 5: Departure"
+      ]
+    },
+    {
+      "id": "2",
+      "destinationId": "2",
+      "title": "Cultural Kyoto Experience",
+      "duration": "7 Days, 6 Nights",
+      "price": 1500,
+      "itinerary": [
+        "Day 1: Arrival in Kyoto",
+        "Day 2: Kinkaku-ji & Ryoan-ji",
+        "Day 3: Arashiyama Bamboo Grove",
+        "Day 4: Fushimi Inari Shrine",
+        "Day 5: Nara Day Trip",
+        "Day 6: Traditional Tea Ceremony",
+        "Day 7: Departure"
+      ]
+    },
+    {
+      "id": "3",
+      "destinationId": "3",
+      "title": "Santorini Sunset Bliss",
+      "duration": "4 Days, 3 Nights",
+      "price": 1350,
+      "itinerary": [
+        "Day 1: Arrival & Oia Sunset",
+        "Day 2: Volcano & Hot Springs Boat Tour",
+        "Day 3: Wine Tasting & Beaches",
+        "Day 4: Departure"
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "3386",
+      "packageId": "1",
+      "customerName": "shreya",
+      "email": "sreyaannbinoy@gmail.com",
+      "phone": "8281359241",
+      "travelDate": "2026-03-18T18:30:00.000Z",
+      "numberOfTravelers": 2,
+      "totalPrice": 2400
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

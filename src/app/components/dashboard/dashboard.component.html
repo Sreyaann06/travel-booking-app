@@ -1,0 +1,66 @@
+<div class="container animate-fade-in">
+  <div class="header-section">
+    <h1>My Bookings</h1>
+    <p>Manage and review your upcoming travel plans.</p>
+  </div>
+
+  <mat-card class="dashboard-card">
+    <mat-card-content *ngIf="bookings$ | async as bookings">
+      
+      <div *ngIf="bookings.length === 0" class="empty-state">
+        <div class="empty-icon">
+          <mat-icon>airplanemode_active</mat-icon>
+        </div>
+        <h3>No bookings found</h3>
+        <p>You haven't booked any trips yet. Start exploring destinations!</p>
+        <button mat-raised-button color="primary" routerLink="/destinations" class="mt-4">
+          Explore Destinations
+        </button>
+      </div>
+
+      <div class="table-container" *ngIf="bookings.length > 0">
+        <table mat-table [dataSource]="bookings" class="mat-elevation-z0 full-width-table">
+          
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> Booking ID </th>
+            <td mat-cell *matCellDef="let element" class="id-cell"> #{{element.id?.substring(0,6) || element.id}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="customerName">
+            <th mat-header-cell *matHeaderCellDef> Traveler Name </th>
+            <td mat-cell *matCellDef="let element" class="name-cell"> {{element.customerName}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="travelDate">
+            <th mat-header-cell *matHeaderCellDef> Travel Date </th>
+            <td mat-cell *matCellDef="let element"> 
+              <span class="date-chip">
+                <mat-icon inline>event</mat-icon>
+                {{element.travelDate | date:'MMM dd, yyyy'}}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="travelers">
+            <th mat-header-cell *matHeaderCellDef> Guests </th>
+            <td mat-cell *matCellDef="let element"> 
+              <div class="travelers-badge">
+                <mat-icon inline>group</mat-icon> 
+                {{element.numberOfTravelers}}
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="totalPrice">
+            <th mat-header-cell *matHeaderCellDef> Total Price </th>
+            <td mat-cell *matCellDef="let element" class="price-cell"> ${{element.totalPrice}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="booking-row"></tr>
+        </table>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</div>

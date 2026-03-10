@@ -1,0 +1,73 @@
+<div class="container animate-fade-in">
+  <div class="header-section">
+    <h1>Complete Your Booking</h1>
+    <p *ngIf="selectedPackage">You are booking: <strong>{{selectedPackage.title}}</strong></p>
+  </div>
+
+  <mat-card class="booking-card">
+    <mat-card-content>
+      <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="form-container">
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="customerName" placeholder="John Doe">
+            <mat-error *ngIf="bookingForm.get('customerName')?.hasError('required')">Name is required</mat-error>
+            <mat-error *ngIf="bookingForm.get('customerName')?.hasError('minlength')">Name must be at least 3 characters</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row duo-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="john@example.com">
+            <mat-error *ngIf="bookingForm.get('email')?.hasError('required')">Email is required</mat-error>
+            <mat-error *ngIf="bookingForm.get('email')?.hasError('email')">Please enter a valid email</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Phone Number</mat-label>
+            <input matInput type="tel" formControlName="phone" placeholder="+1 234 567 8900">
+            <mat-error *ngIf="bookingForm.get('phone')?.hasError('required')">Phone is required</mat-error>
+            <mat-error *ngIf="bookingForm.get('phone')?.hasError('pattern')">Invalid phone format</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row duo-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Travel Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="travelDate">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="bookingForm.get('travelDate')?.hasError('required')">Travel date is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Number of Travelers</mat-label>
+            <input matInput type="number" formControlName="numberOfTravelers" min="1" max="20">
+            <mat-error *ngIf="bookingForm.get('numberOfTravelers')?.hasError('required')">Required</mat-error>
+            <mat-error *ngIf="bookingForm.get('numberOfTravelers')?.hasError('min')">Must be at least 1</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="booking-summary" *ngIf="selectedPackage">
+          <div class="summary-row">
+            <span>Price per person:</span>
+            <span>${{selectedPackage.price}}</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Amount:</span>
+            <span>${{totalPrice}}</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" [routerLink]="['/packages', packageId]" class="cancel-btn">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting" class="submit-btn" size="large">
+            {{ isSubmitting ? 'Processing...' : 'Confirm Book' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

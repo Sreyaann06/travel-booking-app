@@ -1,0 +1,42 @@
+<div class="container animate-fade-in" *ngIf="package$ | async as pkg">
+  <div class="header-section">
+    <button mat-icon-button routerLink="/destinations" class="back-btn" aria-label="Back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{pkg.title}}</h1>
+    <div class="meta-tags">
+      <span class="tag duration">
+        <mat-icon inline>schedule</mat-icon>
+        {{pkg.duration}}
+      </span>
+      <span class="tag dest-id">
+        <mat-icon inline>place</mat-icon>
+        Destination Code: {{pkg.destinationId}}
+      </span>
+    </div>
+  </div>
+  
+  <mat-card class="details-card">
+    <mat-card-header>
+      <mat-card-title>Trip Itinerary</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list class="itinerary-list">
+        <mat-list-item *ngFor="let item of pkg.itinerary; let i = index" class="itinerary-item">
+          <mat-icon matListItemIcon class="check-icon">check_circle</mat-icon>
+          <div matListItemTitle class="item-text">{{item}}</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+    
+    <mat-divider></mat-divider>
+    
+    <mat-card-actions class="actions-footer">
+      <div class="price-tag">Package Total: <span>${{pkg.price}}</span></div>
+      <button mat-raised-button color="accent" class="book-btn" [routerLink]="['/book', pkg.id]">
+        Book Now
+        <mat-icon>shopping_cart_checkout</mat-icon>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
